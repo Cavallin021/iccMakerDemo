@@ -1,0 +1,51 @@
+# Sobe a demonstração completa: `docker compose up --build` e acesse http://localhost:8080
+# Para usar integrações reais, defina as variáveis num arquivo .env ao lado deste arquivo.
+name: iccmaker
+
+services:
+  mongodb:
+    image: mongo:8.0
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      MONGO_URI: mongodb://mongodb:27017/iccmaker
+      DEMO_MODE: ${DEMO_MODE:-true}
+      STUDIO_PASSWORD: ${STUDIO_PASSWORD:-demo-studio}
+      CANTICOS_PASSWORD: ${CANTICOS_PASSWORD:-demo-canticos}
+      # Integrações opcionais: vazias, a API usa disco local, download e dados de demonstração.
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      DESTINATION_EMAIL: ${DESTINATION_EMAIL:-}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      GOOGLE_CLIENT_EMAIL: ${GOOGLE_CLIENT_EMAIL:-}
+      GOOGLE_PRIVATE_KEY: ${GOOGLE_PRIVATE_KEY:-}
+      GOOGLE_SHEET_ID: ${GOOGLE_SHEET_ID:-}
+    volumes:
+      - uploads:/app/apps/api/uploads
+    depends_on:
+      - mongodb
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
+  uploads:

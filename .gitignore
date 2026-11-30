@@ -1,0 +1,31 @@
+node_modules/
+dist/
+
+# Segredos e credenciais
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+*service_account*.json
+
+# Mídias e arquivos gerados em tempo de execução
+apps/api/uploads/
+apps/avisos/
+apps/canticos/
+apps/temp/
+apps/api/temp/
+*.pptx
+*.pdf
+*.mp4
+
+# Dados exportados
+*.sql
+*.csv
+
+*.log
+.DS_Store

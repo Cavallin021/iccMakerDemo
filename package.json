@@ -1,0 +1,37 @@
+{
+  "name": "iccmaker",
+  "version": "1.0.0",
+  "description": "Monta a apresentação do culto: seleção de cânticos, avisos em vídeo e PowerPoint final",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm test -w apps/api",
+    "lint": "npm run lint -w apps/web",
+    "seed:demo": "npm run seed:demo -w apps/api"
+  },
+  "keywords": ["express", "react", "mongodb", "pptx", "ffmpeg"],
+  "author": "Cavallin021",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  },
+  "overrides": {
+    "gaxios": {
+      "rimraf": "^6.1.4"
+    },
+    "nodemon": {
+      "minimatch": "^11.0.9"
+    },
+    "pptxgenjs": {
+      "image-size": "^2.2.0"
+    }
+  }
+}
