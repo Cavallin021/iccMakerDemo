@@ -1,6 +1,6 @@
 # iccMaker
 
-Aplicação web que monta a apresentação do culto de domingo. A equipe de louvor escolhe os cânticos pelo celular. A administração revisa tudo no Studio e, com um clique, recebe o PowerPoint final e um vídeo com os avisos da semana.
+Aplicação web que monta a apresentação do culto de domingo. A equipe de louvor escolhe os cânticos. A administração revisa tudo no Studio e, com um clique, recebe o PowerPoint final e um vídeo com os avisos da semana.
 
 Criei o iccMaker para substituir um processo manual que tomava horas toda semana: copiar slides de cânticos, conferir aniversariantes numa planilha, montar os avisos e exportar o vídeo. Hoje ele roda em produção numa igreja. Este repositório é a versão pública, com dados fictícios e um modo de demonstração que roda sem nenhuma conta externa.
 
